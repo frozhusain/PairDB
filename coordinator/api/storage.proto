@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package proto;
+
+import "api/common.proto";
+
+option go_package = "github.com/devrev/pairdb/coordinator/pkg/proto;proto";
+
+// StorageService is the gRPC service for storage nodes
+// Note: Common message types are defined in common.proto
+service StorageService {
+  rpc Write(WriteRequest) returns (WriteResponse);
+  rpc Read(ReadRequest) returns (ReadResponse);
+  rpc Delete(DeleteRequest) returns (DeleteResponse);
+  rpc Repair(RepairRequest) returns (RepairResponse);
+  rpc HealthCheck(HealthCheckRequest) returns (HealthCheckResponse);
+}
